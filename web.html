@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>हॉटेल मराठा — डिजिटल मेन्यू व ऑर्डर मॅनेजमेंट</title>
+  <meta name="description" content="हॉटेल मराठा (Hotel Maratha) - अस्सल मराठमोळे जेवण, फोटोसह संपूर्ण मराठी मेन्यू, टेबल ऑर्डर आणि थेट WhatsApp ऑर्डर सिस्टम." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Royal Maratha Top Strip -->
+  <div class="top-heritage-strip">
+    <div class="container strip-inner">
+      <span>🚩 अस्सल कोल्हापुरी व मराठमोळी चव • हॉटेल मराठा</span>
+      <span>📲 थेट टेबल ऑर्डर WhatsApp: <strong>8767363785</strong></span>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-header no-print">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+            <circle cx="24" cy="24" r="22" fill="#7C1D1D" stroke="#F59E0B" stroke-width="2.5"/>
+            <path d="M14 31C14 23 19 16 24 12C29 16 34 23 34 31H14Z" fill="#F59E0B" fill-opacity="0.22" stroke="#FCD34D" stroke-width="1.8"/>
+            <path d="M24 11V35M18 27H30" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="20" r="2.5" fill="#FDE68A"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">हॉटेल मराठा</h1>
+          <p class="brand-subtitle">फॅमिली रेस्टॉरंट • डिजिटल ऑर्डर मॅनेजमेंट</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="मुख्य नेव्हिगेशन">
+        <button class="nav-tab active" data-view="customer" id="navCustomerBtn">
+          <span class="nav-icon">🍽️</span>
+          <span>मेन्यू व ऑर्डर</span>
+        </button>
+        <button class="nav-tab" data-view="manager" id="navManagerBtn">
+          <span class="nav-icon">📊</span>
+          <span>मॅनेजर पॅनेल (KOT)</span>
+          <span class="badge-pill" id="pendingKotBadge">0</span>
+        </button>
+        <button class="nav-tab nav-qr-btn" id="openQrModalBtn" type="button">
+          <span class="nav-icon">📱</span>
+          <span>टेबल QR</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="table-status-chip" id="headerTableChip" type="button" title="टेबल क्रमांक बदला">
+          <span>🪑</span>
+          <span id="headerTableText">टेबल निवडा</span>
+        </button>
+        <button class="mobile-cart-trigger" id="mobileCartBtn" type="button">
+          <span>🛒</span>
+          <span id="headerCartCount">0</span>
+          <span id="headerCartTotal">₹0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER ORDERING VIEW ==================== -->
+  <main id="customerView" class="view-section active no-print">
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">✨ आजचे खास • गरमागरम व ताजे पदार्थ</div>
+          <h2 class="hero-heading">हॉटेल मराठामध्ये आपले सहर्ष स्वागत आहे!</h2>
+          <p class="hero-desc">
+            तुमचा <strong>टेबल क्रमांक</strong> निवडा, फोटो पाहून आवडीचे मराठी पदार्थ निवडा आणि एका क्लिकवर
+            <strong>WhatsApp (8767363785)</strong> वर थेट ऑर्डर पाठवा.
+          </p>
+          <div class="hero-meta">
+            <span class="meta-badge">🥘 अस्सल तांबडा-पांढरा रस्सा</span>
+            <span class="meta-badge">🌿 शुद्ध शाकाहारी व मांसाहारी</span>
+            <span class="meta-badge">⚡ जलद टेबल सर्व्हिस</span>
+          </div>
+        </div>
+        <div class="hero-special-card">
+          <div class="special-card-tag">शेफची खास शिफारस</div>
+          <img src="images/chicken-thali.jpg" alt="कोल्हापुरी चिकन थाळी" class="hero-special-img" />
+          <div class="special-card-info">
+            <h3>कोल्हापुरी चिकन थाळी</h3>
+            <p>तांबडा व पांढरा रस्सा, चिकन सुक्का, २ चपात्या, जिरा राईस व सोलकढी</p>
+            <div class="special-card-footer">
+              <span class="special-price">₹340</span>
+              <button class="btn-gold-sm" type="button" id="quickAddSpecialBtn">+ थेट जोडा</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table Selection Strip -->
+    <section class="table-strip-section" id="tableSelectorSection">
+      <div class="container">
+        <div class="table-strip-header">
+          <div>
+            <h2 class="section-title-sm">🪑 १. तुमचा टेबल क्रमांक निवडा <span class="required-star">*</span></h2>
+            <p class="section-hint">तुम्ही बसलेला टेबल क्रमांक निवडा (किंवा पार्सल साठी 'पार्सल' निवडा)</p>
+          </div>
+          <div class="table-legend">
+            <span><i class="dot dot-free"></i> उपलब्ध</span>
+            <span><i class="dot dot-active"></i> ऑर्डर चालू</span>
+            <span><i class="dot dot-selected"></i> निवडलेला</span>
+          </div>
+        </div>
+        <div class="table-pills-grid" id="tableSelectorGrid"></div>
+      </div>
+    </section>
+
+    <!-- Menu Search, Veg/Non-Veg Filter & Categories -->
+    <section class="menu-controls-section">
+      <div class="container">
+        <div class="controls-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="menuSearchInput"
+              placeholder="मराठीत किंवा इंग्लिशमध्ये पदार्थ शोधा (उदा. मटण थाळी, पुरणपोळी, सोलकढी)..."
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-search hidden" title="शोध साफ करा">✕</button>
+          </div>
+
+          <div class="diet-filters" role="group" aria-label="शाकाहारी व मांसाहारी फिल्टर">
+            <button class="filter-chip active" data-diet="all" type="button">सर्व पदार्थ</button>
+            <button class="filter-chip" data-diet="veg" type="button">
+              <span class="veg-dot"></span> फक्त शाकाहारी
+            </button>
+            <button class="filter-chip" data-diet="nonveg" type="button">
+              <span class="nonveg-dot"></span> फक्त मांसाहारी
+            </button>
+            <button class="filter-chip" data-diet="special" type="button">⭐ हॉटेल स्पेशल</button>
+          </div>
+        </div>
+
+        <div class="category-tabs-wrap" id="categoryTabs"></div>
+      </div>
+    </section>
+
+    <!-- Main Content: Menu Grid + Sticky Order Cart -->
+    <section class="workspace-section">
+      <div class="container workspace-grid">
+        <!-- Menu Items Column -->
+        <div class="menu-column">
+          <div class="menu-section-head">
+            <h2 class="section-title" id="activeCategoryHeading">🍽️ संपूर्ण मराठी मेन्यू</h2>
+            <span class="results-count" id="menuResultsCount">0 पदार्थ</span>
+          </div>
+          <div class="menu-grid" id="menuGrid"></div>
+          <div class="empty-menu-state hidden" id="emptyMenuState">
+            <p class="empty-emoji">🍲</p>
+            <h3>कोणताही पदार्थ सापडला नाही</h3>
+            <p>कृपया वेगळे नाव किंवा फिल्टर वापरून पुन्हा शोधा.</p>
+            <button class="btn-outline" type="button" id="resetFiltersBtn">सर्व मेन्यू पुन्हा दाखवा</button>
+          </div>
+        </div>
+
+        <!-- Sticky Cart / Order Summary Column -->
+        <aside class="cart-sidebar" id="cartSidebar" aria-label="तुमची ऑर्डर">
+          <div class="cart-card">
+            <div class="cart-header">
+              <div>
+                <h2>🧾 तुमची ऑर्डर व बिल</h2>
+                <p class="cart-table-display" id="cartTableDisplay">टेबल निवडलेला नाही</p>
+              </div>
+              <button class="btn-text-danger" id="clearCartBtn" type="button" title="कार्ट रिकामा करा">रिकामा करा</button>
+            </div>
+
+            <!-- Selected Table Alert if missing -->
+            <div class="table-warning-box" id="tableWarningBox">
+              <span>⚠️</span>
+              <span>ऑर्डर पाठवण्यासाठी कृपया वरून <strong>टेबल क्रमांक</strong> निवडा.</span>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="cart-items-list" id="cartItemsList">
+              <div class="empty-cart-placeholder">
+                <span class="empty-cart-icon">🛒</span>
+                <p>तुमचा ऑर्डर कार्ट रिकामा आहे.</p>
+                <small>मेन्यूमधून '<strong>+ जोडा</strong>' वर क्लिक करून पदार्थ निवडा.</small>
+              </div>
+            </div>
+
+            <!-- Customer & Cooking Preferences -->
+            <div class="order-options-box" id="orderOptionsBox">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="customerNameInput">ग्राहकाचे नाव (पर्यायी)</label>
+                  <input type="text" id="customerNameInput" placeholder="उदा. ओमकार पाटील" />
+                </div>
+                <div class="form-group">
+                  <label for="customerPhoneInput">मोबाईल क्र. (पर्यायी)</label>
+                  <input type="tel" id="customerPhoneInput" placeholder="१० अंकी नंबर" maxlength="10" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>तिखटपणाची पातळी (Spice Level)</label>
+                <div class="spice-choice-row" id="spiceChoiceRow">
+                  <button type="button" class="spice-pill" data-spice="कमी तिखट">कमी तिखट</button>
+                  <button type="button" class="spice-pill active" data-spice="मध्यम">मध्यम</button>
+                  <button type="button" class="spice-pill" data-spice="झणझणीत">🔥 झणझणीत</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="orderNotesInput">विशेष सूचना (किचनसाठी)</label>
+                <input type="text" id="orderNotesInput" placeholder="उदा. कांदा-लसूण नको, भाकरी कडक हवी, पार्सल वेगळे..." />
+              </div>
+
+              <div class="form-row-2 align-center">
+                <div class="form-group">
+                  <label for="paymentModeSelect">पेमेंट पद्धत</label>
+                  <select id="paymentModeSelect">
+                    <option value="UPI / PhonePe / GPay">UPI / PhonePe / GPay</option>
+                    <option value="रोख (Cash)">रोख (Cash)</option>
+                    <option value="कार्ड (Card)">कार्ड (Card)</option>
+                  </select>
+                </div>
+                <label class="gst-toggle-label">
+                  <input type="checkbox" id="includeGstCheckbox" checked />
+                  <span>५% GST जोडा</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Totals -->
+            <div class="bill-summary" id="billSummary">
+              <div class="bill-line">
+                <span>एकूण पदार्थ (<span id="summaryItemCount">0</span>)</span>
+                <span id="summarySubtotal">₹0</span>
+              </div>
+              <div class="bill-line" id="gstRow">
+                <span>जीएसटी (५%)</span>
+                <span id="summaryGst">₹0</span>
+              </div>
+              <div class="bill-line bill-grand-total">
+                <span>एकूण देय रक्कम</span>
+                <span id="summaryGrandTotal">₹0</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="cart-actions">
+              <button class="btn-whatsapp" id="sendWhatsappBtn" type="button">
+                <span class="wa-icon">📲</span>
+                <span>WhatsApp वर ऑर्डर पाठवा (8767363785)</span>
+              </button>
+              <button class="btn-secondary-full" id="saveKotOnlyBtn" type="button">
+                <span>🧾 फक्त किचन सिस्टिममध्ये (KOT) सेव्ह करा</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Mobile Sticky Bottom Checkout Bar -->
+    <div class="mobile-bottom-bar hidden" id="mobileBottomBar">
+      <div class="mobile-bar-info" id="mobileBarSummaryTrigger">
+        <strong id="mobileBarCount">0 आयटम • ₹0</strong>
+        <span id="mobileBarTable">टेबल निवडा</span>
+      </div>
+      <button class="btn-gold-sm" type="button" id="mobileViewCartBtn">ऑर्डर पहा व पाठवा →</button>
+    </div>
+  </main>
+
+  <!-- ==================== MANAGER / KOT DASHBOARD VIEW ==================== -->
+  <section id="managerView" class="view-section no-print">
+    <div class="container manager-container">
+      <div class="manager-top-bar">
+        <div>
+          <h2 class="section-title">📊 हॉटेल मराठा — ऑर्डर मॅनेजमेंट व किचन पॅनेल (KOT)</h2>
+          <p class="section-hint">सर्व टेबल्सची सद्यस्थिती, किचन ऑर्डर्स, बिल प्रिंटिंग आणि दैनंदिन विक्री अहवाल.</p>
+        </div>
+        <div class="manager-top-actions">
+          <button class="btn-outline" type="button" id="exportCsvBtn">📥 विक्री CSV डाउनलोड</button>
+          <button class="btn-outline" type="button" id="loadDemoOrdersBtn">🔄 नमुना ऑर्डर्स लोड करा</button>
+          <button class="btn-danger-outline" type="button" id="clearAllOrdersBtn">🗑️ सर्व डेटा साफ करा</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">आजच्या एकूण ऑर्डर्स</span>
+          <strong class="kpi-value" id="kpiTotalOrders">0</strong>
+          <span class="kpi-sub">सर्व टेबल्स व पार्सल मिळून</span>
+        </div>
+        <div class="kpi-card kpi-gold">
+          <span class="kpi-label">आजची एकूण विक्री</span>
+          <strong class="kpi-value" id="kpiTotalRevenue">₹0</strong>
+          <span class="kpi-sub">GST सह एकूण जमा व चालू बिले</span>
+        </div>
+        <div class="kpi-card kpi-green">
+          <span class="kpi-label">चालू टेबल्स (Occupied)</span>
+          <strong class="kpi-value" id="kpiActiveTables">0 / 16</strong>
+          <span class="kpi-sub">सध्या ग्राहक बसलेले टेबल्स</span>
+        </div>
+        <div class="kpi-card kpi-crimson">
+          <span class="kpi-label">किचनमध्ये पेंडिंग (KOT)</span>
+          <strong class="kpi-value" id="kpiPendingKots">0</strong>
+          <span class="kpi-sub">नवीन व तयार होत असलेल्या ऑर्डर्स</span>
+        </div>
+      </div>
+
+      <!-- Manager Sub-Tabs -->
+      <div class="manager-subtabs">
+        <button class="subtab-btn active" data-subtab="kot" type="button">👨‍🍳 किचन ऑर्डर तिकीट (KOT)</button>
+        <button class="subtab-btn" data-subtab="tables" type="button">🪑 टेबल मॅप व बिल सेटलमेंट</button>
+        <button class="subtab-btn" data-subtab="menuAdmin" type="button">📋 मेन्यू स्टॉक व दर नियंत्रण</button>
+        <button class="subtab-btn" data-subtab="reports" type="button">📈 सर्वाधिक विक्री अहवाल</button>
+      </div>
+
+      <!-- Subtab 1: KOT Queue -->
+      <div class="subtab-panel active" id="subtab-kot">
+        <div class="kot-filter-bar">
+          <button class="filter-chip active" data-kot-filter="all" type="button">सर्व ऑर्डर्स</button>
+          <button class="filter-chip" data-kot-filter="new" type="button">🆕 नवीन</button>
+          <button class="filter-chip" data-kot-filter="preparing" type="button">🔥 स्वयंपाक सुरू</button>
+          <button class="filter-chip" data-kot-filter="ready" type="button">✅ तयार (Ready)</button>
+          <button class="filter-chip" data-kot-filter="completed" type="button">🏁 पूर्ण व बिल अदा</button>
+        </div>
+        <div class="kot-grid" id="kotGrid"></div>
+      </div>
+
+      <!-- Subtab 2: Table Floor Map -->
+      <div class="subtab-panel" id="subtab-tables">
+        <div class="floor-map-grid" id="floorMapGrid"></div>
+      </div>
+
+      <!-- Subtab 3: Menu Availability & Price Manager -->
+      <div class="subtab-panel" id="subtab-menuAdmin">
+        <div class="menu-admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>पदार्थ</th>
+                <th>प्रकार</th>
+                <th>कॅटेगरी</th>
+                <th>किंमत (₹)</th>
+                <th>स्टॉक स्थिती</th>
+              </tr>
+            </thead>
+            <tbody id="menuAdminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtab 4: Top Selling Report -->
+      <div class="subtab-panel" id="subtab-reports">
+        <div class="reports-grid" id="reportsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Order Success & WhatsApp Preview Modal -->
+  <div class="modal-backdrop hidden no-print" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="successModalTitle">✅ ऑर्डर नोंदवली गेली!</h3>
+        <button class="modal-close" type="button" id="closeSuccessModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="token-banner">
+          <span>KOT टोकन नंबर: <strong id="modalOrderId">#HM-101</strong></span>
+          <span id="modalOrderTable">टेबल क्र. १</span>
+        </div>
+        <p class="modal-info-text">
+          WhatsApp मेसेज <strong>8767363785</strong> वर पाठवण्यासाठी तयार आहे. जर WhatsApp आपोआप उघडले नसेल, तर खालील बटणावर क्लिक करा किंवा मेसेज कॉपी करा.
+        </p>
+        <pre class="wa-preview-box" id="waPreviewBox"></pre>
+        <div class="modal-actions-grid">
+          <a class="btn-whatsapp" id="modalOpenWaLink" href="#" target="_blank" rel="noopener noreferrer">
+            📲 WhatsApp उघडा (8767363785)
+          </a>
+          <button class="btn-outline" type="button" id="copyWaMessageBtn">📋 मेसेज कॉपी करा</button>
+          <button class="btn-outline" type="button" id="printCurrentOrderBtn">🖨️ बिल / KOT प्रिंट करा</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table QR Generator Modal -->
+  <div class="modal-backdrop hidden no-print" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3 id="qrModalTitle">📱 हॉटेल मराठा — टेबल QR कोड व लिंक जनरेटर</h3>
+        <button class="modal-close" type="button" id="closeQrModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info-text">
+          प्रत्येक टेबलावर चिकटवण्यासाठी खास लिंक तयार आहे. ग्राहक QR कोड स्कॅन करेल तेव्हा त्याचा <strong>टेबल क्रमांक आपोआप निवडला जाईल</strong>!
+        </p>
+        <div class="qr-selector-row">
+          <label for="qrTableSelect">टेबल निवडा:</label>
+          <select id="qrTableSelect"></select>
+          <button class="btn-gold-sm" type="button" id="testTableUrlBtn">या टेबलची लिंक उघडा ↗</button>
+        </div>
+        <div class="qr-preview-card" id="qrPreviewCard">
+          <div class="qr-svg-wrap" id="qrVisualBox"></div>
+          <div class="qr-details">
+            <h4>हॉटेल मराठा</h4>
+            <p class="qr-table-title" id="qrTableTitle">टेबल क्रमांक १</p>
+            <p class="qr-instruction">स्कॅन करा, मराठी मेन्यू पहा व थेट ऑर्डर द्या</p>
+            <code class="qr-url-code" id="qrUrlText"></code>
+            <button class="btn-outline" type="button" id="copyQrLinkBtn">🔗 टेबल लिंक कॉपी करा</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Detail / Settle Modal in Manager -->
+  <div class="modal-backdrop hidden no-print" id="tableDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="tableDetailTitle">टेबल तपशील</h3>
+        <button class="modal-close" type="button" id="closeTableDetailBtn">✕</button>
+      </div>
+      <div class="modal-body" id="tableDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container no-print" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ==================== PRINTABLE RECEIPT / KOT SECTION ==================== -->
+  <div id="printReceiptArea" class="print-only"></div>
+
+  <footer class="main-footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong>🚩 हॉटेल मराठा (Hotel Maratha)</strong>
+        <p>टोकी, लासूर, छ. संभाजीनगर (Toki, Lasur, Chh. Sambhajinagar) • वेळ: सकाळी ११ ते रात्री ११:३०</p>
+      </div>
+      <div class="footer-right">
+        <p>थेट WhatsApp ऑर्डर व पार्सल: <strong>+91 8767363785</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="menu-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
